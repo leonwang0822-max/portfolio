@@ -17,7 +17,6 @@ Personal portfolio and interactive 3D web experience for **LeonW** (`@RealLeonW`
 - **Dark & Light Themes (`js/main.js`, `css/style.css`)** — Synchronized UI and WebGL shader palettes with persisted theme selection and a live China Standard Time (`GMT+8`) clock.
 - **Donation Page & Serverless Proxy (`donate.html`, `api/donate.js`, `js/donation-thanks.js`)** — Multi-currency donation page backed by a Vercel serverless proxy, paired with a full-screen liquid-ripple thank-you overlay (`?donation=thanks`).
 - **Offline Asset Caching (`sw.js`)** — Service Worker caching for fonts, 3D models, icons, and vendored Three.js modules for fast repeat loads.
-- **Stream Giveaway Guide (`stream/robux.html`)** — Standalone instructions and FAQ page for stream viewers.
 
 ### Project Structure
 
@@ -41,8 +40,6 @@ Personal portfolio and interactive 3D web experience for **LeonW** (`@RealLeonW`
 │   └── stickers/           # Confetti sticker textures
 ├── vendor/                 # Vendored Three.js, GLTFLoader, MeshoptDecoder
 ├── utils/                  # BufferGeometryUtils helper
-├── stream/
-│   └── robux.html          # Stream giveaway walkthrough & FAQ
 ├── sw.js                   # Service Worker asset caching
 └── vercel.json             # Clean URLs, rewrites, and cache headers
 ```
@@ -90,7 +87,6 @@ If you use the `/donate` backend proxy (`api/donate.js`), configure these option
 - **深色 / 浅色主题与实时时钟（`js/main.js`、`css/style.css`）**：界面与 WebGL 着色器配色同步切换并持久化保存，内置中国标准时间（`GMT+8`）实时时钟。
 - **赞赏页面与无服务器代理（`donate.html`、`api/donate.js`、`js/donation-thanks.js`）**：多币种赞赏页面搭配 Vercel Serverless 代理接口，以及全屏水波纹致谢动效（`?donation=thanks`）。
 - **静态资源离线缓存（`sw.js`）**：通过 Service Worker 缓存字体、3D 模型、图标与内置 Three.js 模块，提升二次访问加载速度。
-- **直播抽奖指南页（`stream/robux.html`）**：面向直播观众的独立引导与常见问题页面。
 
 ### 目录结构
 
@@ -114,8 +110,6 @@ If you use the `/donate` backend proxy (`api/donate.js`), configure these option
 │   └── stickers/           # 贴纸彩带纹理
 ├── vendor/                 # 内置 Three.js、GLTFLoader 与 MeshoptDecoder
 ├── utils/                  # BufferGeometryUtils 工具模块
-├── stream/
-│   └── robux.html          # 直播 Robux 抽奖指引与 FAQ
 ├── sw.js                   # Service Worker 资源缓存脚本
 └── vercel.json             # 路由重写、Clean URLs 与缓存响应头配置
 ```
