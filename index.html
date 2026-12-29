@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+  <script>
+    (function () {
+      var skip = false;
+      try {
+        var qs = new URLSearchParams(location.search);
+        if (!qs.has("animation")) {
+          var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+          if (nav && nav.type === "reload") skip = true;
+          if (sessionStorage.getItem("leonw-tab-seen") === "1") skip = true;
+          sessionStorage.setItem("leonw-tab-seen", "1");
+        }
+      } catch (e) {}
+      window.__LEONW_SKIP_INTRO = skip;
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      var hide = false;
+      try { hide = new URLSearchParams(location.search).get("furry") === "hide"; } catch (e) {}
+      if (!hide) return;
+      document.documentElement.classList.add("furry-hide");
+
+      function keep(href) {
+        var url;
+        try { url = new URL(href, location.href); } catch (err) { return null; }
+        if (url.origin !== location.origin) return null;
+        if (url.searchParams.get("furry") === "hide") return null;
+        url.searchParams.set("furry", "hide");
+        return url.href;
+      }
+      function stamp(root) {
+        var links = root.querySelectorAll("a[href]");
+        for (var i = 0; i < links.length; i++) {
+          var raw = links[i].getAttribute("href");
+          if (!raw || raw.charAt(0) === "#" || /^(mailto:|tel:|javascript:)/i.test(raw)) continue;
+          var next = keep(links[i].href);
+          if (next) links[i].href = next;
+        }
+      }
+      document.addEventListener("click", function (event) {
+        var el = event.target;
+        if (el && el.nodeType !== 1) el = el.parentElement;
+        var a = el && el.closest ? el.closest("a[href]") : null;
+        if (!a || event.defaultPrevented || event.button !== 0) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (a.target && a.target !== "_self") return;
+        var raw = a.getAttribute("href");
+        if (!raw || raw.charAt(0) === "#" || /^(mailto:|tel:|javascript:)/i.test(raw)) return;
+        var next = keep(a.href);
+        if (!next) return;
+        event.preventDefault();
+        location.assign(next);
+      });
+      document.addEventListener("DOMContentLoaded", function () { stamp(document); });
+    })();
+  </script>
+  <style>
+    img.furry-asset:not([src]) { display: none !important; }
+    .portrait-fallback { display: none; }
+    html.furry-hide .furry-asset { display: none !important; }
+    html.furry-hide .portrait-fallback { display: flex !important; }
+  </style>
+  <title>LeonW — Developer &amp; Creator</title>
+  <meta name="description" content="LeonW — Developer, Roblox game creator, and music producer. Building digital tools, bots, and modern web applications." />
+  <meta name="theme-color" content="#2c4bd5" />
+
+  <!-- Open Graph / Discord Link Embed -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://leonw.dev" />
+  <meta property="og:site_name" content="LeonW" />
+  <meta property="og:title" content="LeonW — Developer &amp; Creator" />
+  <meta property="og:description" content="Developer, Roblox game creator, and music producer. Building digital tools, bots, and modern web applications." />
+  <meta property="og:image" content="https://leonw.dev/assets/brand/avatar-hd.png?v=2" />
+
+  <!-- Twitter Card: summary (compact thumbnail on the side, NOT a giant banner) -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@realleonw" />
+  <meta name="twitter:creator" content="@realleonw" />
+  <meta name="twitter:title" content="LeonW — Developer &amp; Creator" />
+  <meta name="twitter:description" content="Developer, Roblox game creator, and music producer. Building digital tools, bots, and modern web applications." />
+  <meta name="twitter:image" content="https://leonw.dev/assets/brand/avatar-hd.png?v=2" />
+
+  <script>
+    (function () {
+      var hide = document.documentElement.classList.contains("furry-hide");
+      function addLink(attrs) {
+        var link = document.createElement("link");
+        for (var key in attrs) link.setAttribute(key, attrs[key]);
+        document.head.appendChild(link);
+      }
+      if (hide) {
+        var neutral = new URL("/assets/brand/favicon.svg", location.origin).href;
+        var metas = document.querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]');
+        for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", neutral);
+        addLink({ rel: "icon", href: "/assets/brand/favicon.svg", type: "image/svg+xml" });
+        addLink({ rel: "apple-touch-icon", href: "/assets/brand/favicon.svg" });
+        return;
+      }
+      addLink({ rel: "icon", href: "/assets/brand/avatar-circle.png?v=2", type: "image/png" });
+      addLink({ rel: "icon", href: "/favicon.ico?v=2", sizes: "any" });
+      addLink({ rel: "apple-touch-icon", href: "/assets/brand/avatar-circle.png?v=2" });
+      addLink({ rel: "preload", href: "/assets/brand/avatar-hd.png?v=2", as: "image" });
+    })();
+  </script>
+  <link rel="preload" href="assets/model/hello-mobile.glb" as="fetch" crossorigin="anonymous" />
+  <link rel="preload" href="assets/fonts/TikTokSans.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+  <script defer src="https://analytics.leonw.dev/script.js" data-website-id="606fccad-bff1-4a71-9342-161ebfc11b02"></script>
+</head>
+<body>
+  <!-- Initial Loading Screen -->
+  <div class="site-loader" id="site-loader" aria-hidden="true">
+    <div class="loader-content">
+      <div class="loader-monogram">LEONW.DEV</div>
+      <div class="loader-bar"><div class="loader-progress"></div></div>
+    </div>
+  </div>
+
+  <div class="site-shell" id="site-shell">
+
+    <header class="site-header" id="site-header">
+      <div class="header-top">
+        <a class="header-brand" id="brand-link" href="#" title="Back to top">LEONW.DEV</a>
+        <nav class="header-nav" aria-label="Main navigation">
+          <a class="header-control" href="/donate">Donate</a>
+          <button class="header-control mode-toggle" type="button" id="mode-toggle" aria-label="Switch mode">
+            <span class="mode-icon mode-icon-sun" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            </span>
+            <span class="mode-icon mode-icon-moon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </span>
+            <span class="mode-label">Light</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="page-grid" aria-hidden="true">
+      <div class="grid-vertical grid-v-0"></div>
+      <div class="grid-vertical grid-v-1"></div>
+      <div class="grid-vertical grid-v-2"></div>
+      <div class="grid-vertical grid-v-3"></div>
+      <div class="grid-horizontal grid-h-0"></div>
+      <div class="grid-horizontal grid-h-1"></div>
+      <span class="grid-cross grid-v-0 grid-h-0"></span>
+      <span class="grid-cross grid-v-1 grid-h-0"></span>
+      <span class="grid-cross grid-v-2 grid-h-0"></span>
+      <span class="grid-cross grid-v-3 grid-h-0"></span>
+      <span class="grid-cross grid-v-0 grid-h-1"></span>
+      <span class="grid-cross grid-v-1 grid-h-1"></span>
+      <span class="grid-cross grid-v-2 grid-h-1"></span>
+      <span class="grid-cross grid-v-3 grid-h-1"></span>
+    </div>
+
+    <!-- Clock: CHINA (GMT+8) in original font and layout -->
+    <div class="globe-clock" aria-label="Current time in China GMT+8">
+      <svg class="globe-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span class="clock-label">CHINA (GMT+8)</span>
+      <span class="clock-time" id="clock-time">00:00</span>
+    </div>
+
+    <div class="site-scroll" id="page-content" tabindex="-1">
+      <main id="page-main">
+
+        <!-- HERO -->
+        <section class="home-hero" data-hero>
+          <h1 class="hero-headline">
+            <span data-reveal>BUILDING THE</span>
+            <span data-reveal>DIGITAL TOOLS</span>
+            <span data-reveal>OF TOMORROW</span>
+          </h1>
+          <div class="hero-intro">
+            <span class="hero-role" data-reveal>Developer &amp; Creator</span>
+            <span class="hero-philosophy" data-reveal>Building software, producing music &amp; creating Roblox games.</span>
+            <span class="hero-bio" data-reveal>I’m LeonW. Passionate developer creating Roblox games, producing music, and building fast, reliable tools and web applications.</span>
+          </div>
+
+          <!-- Scroll Indicator (Clean text + arrow, no background/boxes) -->
+          <button class="hero-scroll-indicator" type="button" data-scroll-to="#about" aria-label="Scroll down to about">
+            <span class="scroll-hint-text">SCROLL DOWN</span>
+            <svg class="scroll-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 10l5 5 5-5"/>
+            </svg>
+          </button>
+        </section>
+
+        <!-- SCENE TRANSITION (3D Hello spin zone) -->
+        <section class="scene-transition" data-scene-transition aria-label="From an idea to action">
+          <p class="transition-caption">TURNING IDEAS INTO WORKING REALITY.</p>
+        </section>
+
+        <!-- ABOUT & SOCIALS -->
+        <section class="home-about" id="about" data-about>
+          <figure class="portrait" data-reveal>
+            <div class="portrait-picture">
+              <img class="furry-asset" id="portrait-photo" width="400" height="400" alt="LeonW" draggable="false" decoding="async">
+              <script>
+                (function () {
+                  if (document.documentElement.classList.contains("furry-hide")) return;
+                  var img = document.getElementById("portrait-photo");
+                  if (!img) return;
+                  img.loading = "eager";
+                  img.src = "/assets/brand/avatar-hd.png?v=2";
+                })();
+              </script>
+              <noscript><img src="/assets/brand/avatar-hd.png?v=2" width="400" height="400" alt="LeonW" draggable="false"></noscript>
+              <div class="portrait-fallback" role="img" aria-label="LeonW">LW</div>
+            </div>
+            <figcaption><span>LEONW</span><span>DEVELOPER</span></figcaption>
+          </figure>
+          <div class="about-copy">
+            <span class="eyebrow" data-reveal>About LeonW</span>
+            <h2 data-reveal>
+              LeonW <img src="assets/brand/verified.svg" alt="verified" class="inline-verified" width="22" height="22">
+            </h2>
+            <p class="about-handle" data-reveal>@RealLeonW · <a href="mailto:leonw@leonw.dev">leonw@leonw.dev</a></p>
+            <p data-spatial-reveal>I work across software development, web applications, and automation. Alongside programming, I compose electronic music and create immersive Roblox games.</p>
+            <p data-spatial-reveal>Focused on clean code, responsive interfaces, and shipping things people love to use.</p>
+            
+            <!-- Socials matching leonw.dev/about & user's screenshot -->
+            <div class="socials-section" data-spatial-reveal>
+              <h3 class="socials-title">Socials</h3>
+              <div class="socials-grid">
+                <a class="social-pill" href="https://x.com/realleonw" target="_blank" rel="noopener noreferrer">
+                  <img src="assets/brand/twitter.png" alt="X" class="social-pill-icon invert-icon">
+                  <span>X</span>
+                </a>
+                <a class="social-pill" href="https://discord.gg/haA2BRFz4e" target="_blank" rel="noopener noreferrer">
+                  <img src="assets/brand/discord.png" alt="Discord" class="social-pill-icon invert-icon">
+                  <span>Discord</span>
+                </a>
+                <a class="social-pill" href="https://www.youtube.com/channel/UCl-Y9GFJz0O-JWpzay8lNsQ/" target="_blank" rel="noopener noreferrer" title="Main Channel">
+                  <img src="assets/brand/youtube.png" alt="YouTube" class="social-pill-icon invert-icon">
+                  <span>Main Channel</span>
+                </a>
+                <a class="social-pill" href="https://www.youtube.com/channel/UCUtfzhWkIlPWTWokgzlhuUA" target="_blank" rel="noopener noreferrer" title="Music Channel">
+                  <img src="assets/brand/youtube.png" alt="Music Channel" class="social-pill-icon invert-icon">
+                  <span>Music Channel</span>
+                </a>
+                <a class="social-pill" href="https://github.com/leonwang0822-max" target="_blank" rel="noopener noreferrer">
+                  <svg class="social-pill-icon-svg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .7a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23A11.5 11.5 0 0 1 12 6.48c1.02 0 2.04.14 3 .4 2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.32c0 .32.22.7.83.58A12 12 0 0 0 12 .7Z"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <a class="social-pill" href="https://open.spotify.com/artist/1O6ffO9YN5rZXt1yfceS9b" target="_blank" rel="noopener noreferrer">
+                  <img src="assets/brand/Spotify.png" alt="Spotify" class="social-pill-icon invert-icon">
+                  <span>Spotify</span>
+                </a>
+                <a class="social-pill" href="https://music.apple.com/us/artist/leonw/6776691677" target="_blank" rel="noopener noreferrer">
+                  <img src="assets/brand/apple-music-white.svg" alt="Apple Music" class="social-pill-icon">
+                  <span>Apple Music</span>
+                </a>
+                <a class="social-pill" href="mailto:leonw@leonw.dev" title="Email LeonW">
+                  <svg class="social-pill-icon-svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                  <span>Email</span>
+                </a>
+                <a class="social-pill" href="/donate" title="Support LeonW">
+                  <svg class="social-pill-icon-svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                  <span>Donate</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <div class="scene-canvas" id="scene-canvas" aria-hidden="true"></div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+  <script src="js/donation-thanks.js" defer></script>
+  <script src="js/swarm.js?v=4" defer></script>
+</body>
+</html>

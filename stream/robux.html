@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stream Robux Giveaway - How to Join</title>
+    <meta name="description" content="Learn how to configure your Roblox gamepass and age rating to successfully join the streamer's automated Robux giveaway.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono&display=swap" rel="stylesheet">
+    <link href="/favicon.png" rel="icon" type="image/png">
+
+    <style>
+        :root {
+            --bg-color: #030207;
+            --card-bg: rgba(18, 16, 26, 0.45);
+            --card-border: rgba(255, 255, 255, 0.07);
+            --accent-cyan: #00f0ff;
+            --accent-purple: #9d4edd;
+            --accent-pink: #ff0055;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0ba;
+            --glow-cyan: 0 0 20px rgba(0, 240, 255, 0.25);
+            --glow-purple: 0 0 25px rgba(157, 78, 221, 0.25);
+            --glow-pink: 0 0 20px rgba(255, 0, 85, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        /* Ambient background glows */
+        .ambient-glows {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(130px);
+            opacity: 0.25;
+        }
+
+        .orb-1 {
+            top: -10%;
+            right: 10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--accent-purple), transparent 70%);
+        }
+
+        .orb-2 {
+            bottom: 10%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-cyan), transparent 70%);
+        }
+
+        .orb-3 {
+            top: 40%;
+            right: -5%;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, var(--accent-pink), transparent 70%);
+            opacity: 0.15;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Navigation / Back Button */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            backdrop-filter: blur(8px);
+        }
+
+        .back-btn:hover {
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        /* Pulsing Live Badge */
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 0, 85, 0.1);
+            border: 1px solid rgba(255, 0, 85, 0.3);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: var(--accent-pink);
+            box-shadow: 0 0 15px rgba(255, 0, 85, 0.1);
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-pink);
+            border-radius: 50%;
+            animation: pulse-dot 1.5s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0% {
+                transform: scale(0.9);
+                opacity: 1;
+                box-shadow: 0 0 0 0 rgba(255, 0, 85, 0.7);
+            }
+            70% {
+                transform: scale(1.1);
+                opacity: 0.5;
+                box-shadow: 0 0 0 8px rgba(255, 0, 85, 0);
+            }
+            100% {
+                transform: scale(0.9);
+                opacity: 1;
+                box-shadow: 0 0 0 0 rgba(255, 0, 85, 0);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 40px 0 60px 0;
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 60%, var(--accent-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.3));
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+
+        /* Step Section & Cards Grid */
+        .steps-section {
+            margin-bottom: 70px;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .step-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 36px 30px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 240, 255, 0.25);
+            box-shadow: var(--glow-cyan), inset 0 0 15px rgba(0, 240, 255, 0.05);
+        }
+
+        .step-card.special-card {
+            border-color: rgba(255, 0, 85, 0.2);
+            box-shadow: 0 0 20px rgba(255, 0, 85, 0.03);
+        }
+
+        .step-card.special-card:hover {
+            border-color: rgba(255, 0, 85, 0.4);
+            box-shadow: var(--glow-pink), inset 0 0 15px rgba(255, 0, 85, 0.05);
+        }
+
+        .step-number {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .special-card .step-number {
+            color: var(--accent-pink);
+        }
+
+        .step-card h3 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.01em;
+        }
+
+        .step-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        /* Warning Badge */
+        .warning-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 0, 85, 0.12);
+            border: 1px solid rgba(255, 0, 85, 0.4);
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-pink);
+            line-height: 1.3;
+            margin-top: 10px;
+            animation: pulse-warn 2s infinite alternate;
+        }
+
+        @keyframes pulse-warn {
+            from {
+                box-shadow: 0 0 4px rgba(255, 0, 85, 0.1);
+            }
+            to {
+                box-shadow: 0 0 15px rgba(255, 0, 85, 0.3);
+                border-color: rgba(255, 0, 85, 0.6);
+            }
+        }
+
+        /* Code/Console Block style */
+        .code-block {
+            font-family: 'Space Mono', monospace;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: var(--accent-cyan);
+            font-size: 0.85rem;
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .code-block button {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.2s;
+            padding: 4px;
+        }
+
+        .code-block button:hover {
+            color: var(--text-primary);
+        }
+
+        /* Video Section */
+        .video-section {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 40px;
+            letter-spacing: -0.02em;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 28px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            background-color: #000;
+            backdrop-filter: blur(10px);
+            transition: border-color 0.4s, box-shadow 0.4s;
+        }
+
+        .video-wrapper:hover {
+            border-color: rgba(157, 78, 221, 0.3);
+            box-shadow: var(--glow-purple), 0 30px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            max-width: 800px;
+            margin: 0 auto 100px auto;
+        }
+
+        .faq-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .faq-trigger {
+            width: 100%;
+            padding: 24px;
+            background: transparent;
+            border: none;
+            text-align: left;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            outline: none;
+        }
+
+        .faq-trigger svg {
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            color: var(--text-secondary);
+            flex-shrink: 0;
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), padding 0.35s;
+            padding: 0 24px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .faq-item.active {
+            border-color: rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .faq-item.active .faq-trigger svg {
+            transform: rotate(180deg);
+            color: var(--text-primary);
+        }
+
+        .faq-item.active .faq-content {
+            padding-bottom: 24px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 0 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.25);
+            font-size: 0.85rem;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient glowing graphics in background -->
+    <div class="ambient-glows">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <a href="/" class="back-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                Back to Home
+            </a>
+            
+            <div class="live-badge">
+                <span class="live-dot"></span>
+                GIVEAWAY ACTIVE
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Stream Robux Giveaway</h1>
+            <p>Get paid fast and automatically. Follow the quick guide below to configure your Roblox account so our bot can purchase your gamepass instantly!</p>
+        </section>
+
+        <!-- Step Instructions Section -->
+        <section class="steps-section">
+            <div class="steps-grid">
+                <!-- Step 1 -->
+                <div class="step-card">
+                    <div class="step-number">Step 01</div>
+                    <h3>Create a Gamepass</h3>
+                    <p>Go to your Roblox Dashboard, select any of your public games/experiences, and create a Gamepass. Set the price to <strong>10 Robux</strong> (or the custom configuration announced live on stream) and put it on sale.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-card special-card">
+                    <div class="step-number">Step 02</div>
+                    <h3>Age Rate Your Game</h3>
+                    <p>Roblox requires experiences to have a filled safety questionnaire. If your game doesn't have an age rating, the bot won't be allowed to purchase the gamepass.</p>
+                    <div class="warning-badge">
+                        <span>⚠️ CRITICAL: Complete the Roblox Questionnaire to age-rate your game, or the bot cannot buy it!</span>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-card">
+                    <div class="step-number">Step 03</div>
+                    <h3>Enter the Chat</h3>
+                    <p>Join the stream chat and type the command below with your Roblox username. Our bot will verify your gamepass and add you to the drawing wheel!</p>
+                    <div class="code-block" id="join-cmd-block">
+                        <span>!join <span style="color: var(--text-primary); font-weight: bold;">[your_username]</span></span>
+                        <button onclick="copyCommand()" title="Copy command structure">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Section -->
+        <section class="video-section">
+            <h2 class="section-title">Video Walkthrough</h2>
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/9shQ-YS6BPs" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <h2 class="section-title">Troubleshooting & FAQ</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-trigger" onclick="toggleFaq(this)">
+                        <span>Why did the bot skip me?</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-content">
+                        <p>If you are chosen but skipped, it's usually because:
+                           <br>• Your inventory is set to private (the bot cannot verify you own the gamepass).
+                           <br>• Your gamepass is not set to public or on sale.
+                           <br>• You haven't filled out the age-rating survey for your game.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-trigger" onclick="toggleFaq(this)">
+                        <span>How do I age-rate my game?</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-content">
+                        <p>Go to the <a href="https://create.roblox.com/dashboard" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: underline;">Roblox Creator Hub</a>. Click on your game/experience, scroll down the left sidebar to find <strong>Questionnaire</strong> (or Associated Items), fill out the short survey, and submit it. It applies immediately!</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-trigger" onclick="toggleFaq(this)">
+                        <span>Can I enter multiple accounts?</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-content">
+                        <p>To keep the giveaway fair for all stream viewers, only one Roblox username per social account (YouTube/Twitch account) is permitted per round. Alt accounts will be automatically filtered out.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>LeonW's Stream Community Tools</p>
+            <p>© Copyright 2026 LeonW - ALL RIGHTS RESERVED. This giveaway is not affiliated with Roblox Corporation.</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            const content = item.querySelector('.faq-content');
+            const isActive = item.classList.contains('active');
+            
+            // Close all other items
+            document.querySelectorAll('.faq-item').forEach(otherItem => {
+                otherItem.classList.remove('active');
+                otherItem.querySelector('.faq-content').style.maxHeight = null;
+            });
+
+            if (!isActive) {
+                item.classList.add('active');
+                content.style.maxHeight = content.scrollHeight + "px";
+            }
+        }
+
+        function copyCommand() {
+            navigator.clipboard.writeText('!join ');
+            const btn = document.querySelector('#join-cmd-block button');
+            const originalSvg = btn.innerHTML;
+            btn.innerHTML = '<span style="color: var(--accent-cyan); font-size: 0.75rem; font-weight: bold; font-family: sans-serif;">Copied!</span>';
+            setTimeout(() => {
+                btn.innerHTML = originalSvg;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

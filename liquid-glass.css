@@ -1,0 +1,13 @@
+/* Liquid Glass Effect — Minimal CSS companion */
+/* All core glass styles are injected by liquid-glass.js */
+/* This file provides any extra layout helpers */
+
+/* Ensure grid items with glass don't break layout */
+.grid [data-liquid-glass],
+.socials-grid [data-liquid-glass] {
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+}
